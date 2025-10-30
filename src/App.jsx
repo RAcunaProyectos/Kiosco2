@@ -115,25 +115,34 @@ const App = () => {
   };
 
   const handleMetodoPagoChange = (metodo) => {
-    // Si no hay productos en el carrito y se intenta seleccionar Fiado
-    if (metodo === 'Fiado' && carrito.length === 0) {
-      showNotification('Agregue productos antes de seleccionar Fiado', 'warning');
-      setMetodoPago(null);
-      setClienteSeleccionado(null);
-      return;
-    }
-
-    // Cambiar el método de pago
     setMetodoPago(metodo);
-    
-    // Si es Fiado, abrir el modal
-    if (metodo === 'Fiado') {
-      setShowModal(true);
-    } else {
-      // Si no es Fiado, limpiar el cliente seleccionado
+    if (metodo !== 'Fiado') {
       setClienteSeleccionado(null);
       showNotification(`Método de pago: ${metodo}`, 'success');
     }
+  };
+
+  const eliminarCliente = (clienteId) => {
+    const nuevosClientes = clientes.filter(c => c.id !== clienteId);
+    setClientes(nuevosClientes);
+    localStorage.setItem('clientes', JSON.stringify(nuevosClientes));
+    showNotification('Cliente eliminado', 'warning');
+  };
+
+  const handleAbrirModalCliente = () => {
+    if (carrito.length === 0) {
+      showNotification('Agregue productos antes de seleccionar Fiado', 'warning');
+      setMetodoPago(null);
+      return;
+    }
+    setMetodoPago('Fiado');
+    setShowModal(true);
+  };
+
+  const confirmarClienteFiado = (cliente) => {
+    setClienteSeleccionado(cliente);
+    setShowModal(false);
+    showNotification(`Cliente seleccionado: ${cliente.nombre}`, 'success');
   };
 
   // Funciones de modal cliente
@@ -257,7 +266,8 @@ const App = () => {
           <RightPanel 
             calcularTotal={calcularTotal} 
             metodoPago={metodoPago} 
-            seleccionarMetodoPago={handleMetodoPagoChange} 
+            seleccionarMetodoPago={handleMetodoPagoChange}
+            abrirModalCliente={handleAbrirModalCliente}
             confirmarVenta={confirmarVenta} 
             clienteSeleccionado={clienteSeleccionado} 
           />
@@ -266,7 +276,14 @@ const App = () => {
 
       {/* Modal Clientes (componente) */}
       {showModal && (
-        <ModalCliente clientes={clientes} setClientes={setClientes} onClose={cerrarModalCliente} onSeleccionar={confirmarClienteFiado} showNotification={showNotification} />
+        <ModalCliente 
+          clientes={clientes} 
+          setClientes={setClientes} 
+          onClose={cerrarModalCliente} 
+          onSeleccionar={confirmarClienteFiado}
+          onEliminar={eliminarCliente}
+          showNotification={showNotification} 
+        />
       )}
     </div>
   );

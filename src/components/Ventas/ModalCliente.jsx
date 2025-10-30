@@ -7,6 +7,13 @@ const ModalCliente = ({ clientes, setClientes, onClose, onSeleccionar, showNotif
   const [buscarCliente, setBuscarCliente] = useState('');
   const [nuevoClienteNombre, setNuevoClienteNombre] = useState('');
 
+  const eliminarCliente = (clienteId) => {
+    const nuevosClientes = clientes.filter(c => c.id !== clienteId);
+    setClientes(nuevosClientes);
+    localStorage.setItem('clientes', JSON.stringify(nuevosClientes));
+    showNotification('Cliente eliminado', 'warning');
+  };
+
   const clientesFiltrados = clientes.filter(c =>
     buscarCliente === '' || c.nombre.toLowerCase().includes(buscarCliente.toLowerCase())
   );
@@ -52,7 +59,7 @@ const ModalCliente = ({ clientes, setClientes, onClose, onSeleccionar, showNotif
           type="text"
           value={buscarCliente}
           onChange={(e) => setBuscarCliente(e.target.value)}
-          placeholder="🔍 Buscar cliente..."
+          placeholder="Buscar cliente..."
           className="modal-search"
         />
 
@@ -79,6 +86,23 @@ const ModalCliente = ({ clientes, setClientes, onClose, onSeleccionar, showNotif
                 <p className={`saldo-value ${cliente.saldo > 0 ? 'saldo-deudor' : 'saldo-ok'}`}>
                   ${cliente.saldo.toFixed(2)}
                 </p>
+              </div>
+              <div className="cliente-acciones">
+                <button 
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (cliente.saldo > 0) {
+                      showNotification(`No se puede eliminar a "${cliente.nombre}" porque tiene saldo pendiente`, 'error');
+                    } else if (confirm(`¿Estás seguro de eliminar a "${cliente.nombre}"?`)) {
+                      eliminarCliente(cliente.id);
+                    }
+                  }}
+                  className="btn-eliminar"
+                >
+                  <X size={16} />
+                </button>
               </div>
             </button>
           ))}

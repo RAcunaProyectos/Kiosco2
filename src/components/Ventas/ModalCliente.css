@@ -1,152 +1,168 @@
-.cliente-modal-content {
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
   padding: 1.5rem;
-  min-width: 300px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 400px;
 }
 
 .modal-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   margin-bottom: 1rem;
 }
 
 .modal-title {
+  margin: 0;
   font-size: 1.25rem;
   font-weight: 600;
-  color: #1e293b;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
 }
 
-.btn-close {
+.modal-close {
   background: none;
   border: none;
-  padding: 0.5rem;
+  padding: 4px;
   cursor: pointer;
-  color: #64748b;
-  border-radius: 0.375rem;
+  color: #666;
 }
 
-.btn-close:hover {
-  background: #f1f5f9;
-  color: #475569;
-}
-
-.search-container {
-  margin-bottom: 1rem;
-}
-
-.search-input {
+.modal-search {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.375rem;
-  font-size: 0.875rem;
-  background: white;
-}
-
-.search-input:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 1px #3b82f6;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 1rem;
 }
 
 .clientes-list {
-  display: grid;
-  gap: 0.5rem;
+  margin-bottom: 1rem;
+  max-height: 300px;
+  overflow-y: auto;
 }
 
 .cliente-item {
-  padding: 0.75rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.375rem;
+  width: 100%;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  background: white;
-  transition: all 0.2s;
 }
 
-.cliente-item:hover {
-  border-color: #3b82f6;
-  background: #eff6ff;
+.cliente-content {
+  flex: 1;
+  padding: 0.75rem;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: calc(100% - 40px);
+}
+
+.cliente-content:hover {
+  background-color: #f8fafc;
 }
 
 .cliente-info {
-  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.cliente-nombre {
-  font-weight: 600;
-  color: #1e293b;
+.cliente-nombre-modal {
   margin: 0;
+  font-weight: 500;
 }
 
-.cliente-saldo {
+.cliente-id {
+  margin: 0;
   font-size: 0.875rem;
-  color: #64748b;
+  color: #666;
+}
+
+.saldo-label {
   margin: 0;
+  font-size: 0.75rem;
+  color: #666;
 }
 
-.btn-seleccionar {
-  padding: 0.5rem 1rem;
-  background: #10b981;
-  color: white;
-  border: none;
-  border-radius: 0.375rem;
-  font-weight: 600;
-  cursor: pointer;
+.saldo-value {
+  margin: 0;
+  font-weight: 500;
 }
 
-.btn-seleccionar:hover {
-  background: #059669;
+.saldo-deudor {
+  color: #dc2626;
 }
 
-.nuevo-cliente-form {
-  margin-top: 1rem;
+.saldo-ok {
+  color: #059669;
+}
+
+.crear-cliente-section {
+  border-top: 1px solid #eee;
   padding-top: 1rem;
-  border-top: 1px solid #e2e8f0;
+  display: flex;
+  gap: 0.5rem;
 }
 
-.form-title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #1e293b;
-  margin-bottom: 0.75rem;
+.nuevo-cliente-input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
 }
 
-.input-group {
-  margin-bottom: 1rem;
-}
-
-.input-group label {
-  display: block;
-  font-size: 0.875rem;
-  color: #64748b;
-  margin-bottom: 0.25rem;
-}
-
-.input-group input {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.375rem;
-  font-size: 0.875rem;
-}
-
-.btn-agregar {
-  width: 100%;
-  padding: 0.75rem;
-  background: #3b82f6;
+.crear-btn {
+  padding: 0.5rem 1rem;
+  background: #2563eb;
   color: white;
   border: none;
-  border-radius: 0.375rem;
-  font-weight: 600;
+  border-radius: 4px;
   cursor: pointer;
 }
 
-.btn-agregar:hover {
-  background: #2563eb;
+.crear-btn:hover {
+  background: #1d4ed8;
+}
+
+.cliente-acciones {
+  margin-left: auto;
+  padding: 0 8px;
+}
+
+.btn-eliminar {
+  background: none;
+  border: none;
+  padding: 8px;
+  color: #666;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-eliminar:hover {
+  background-color: #fee2e2;
+  color: #dc2626;
 }

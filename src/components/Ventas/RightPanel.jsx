@@ -20,7 +20,13 @@ const RightPanel = ({ calcularTotal, metodoPago, seleccionarMetodoPago, abrirMod
         {['Efectivo', 'Tarjeta', 'Transferencia', 'Fiado'].map(metodo => (
           <button 
             key={metodo} 
-            onClick={() => seleccionarMetodoPago(metodo)}
+            onClick={() => {
+              if (metodo === 'Fiado') {
+                abrirModalCliente();
+              } else {
+                seleccionarMetodoPago(metodo);
+              }
+            }}
             style={{ 
               padding: '0.75rem', 
               background: metodoPago === metodo ? '#eff6ff' : 'white', 
