@@ -3,6 +3,7 @@ import SearchBar from './components/Ventas/SearchBar';
 import Carrito from './components/Ventas/Carrito';
 import RightPanel from './components/Ventas/RightPanel';
 import ModalCliente from './components/Ventas/ModalCliente';
+import ProductosModule from './components/Productos/Productos';
 import './App.css';
 
 const App = () => {
@@ -14,6 +15,9 @@ const App = () => {
   const [clienteSeleccionado, setClienteSeleccionado] = useState(null);
   const [notification, setNotification] = useState({ show: false, message: '', type: '' });
   const [showModal, setShowModal] = useState(false);
+  const [module, setModule] = useState('Ventas'); // 'Ventas' | 'Productos' | 'Stock' | ...
+  // start closed so Ventas occupies full width by default
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Cargar datos iniciales
   useEffect(() => {
@@ -155,11 +159,6 @@ const App = () => {
     }
   };
 
-  const handleConfirmarClienteFiado = (cliente) => {
-    setClienteSeleccionado(cliente);
-    setShowModal(false);
-    showNotification(`Fiado para: ${cliente.nombre}`, 'success');
-  };
 
   const confirmarVenta = () => {
     if (carrito.length === 0) {
@@ -237,52 +236,78 @@ const App = () => {
         </div>
       )}
 
-      <div className="main-container">
-        {/* Header y botón cancelar */}
-        <div className="header">
-          <div className="header-content">
-            <h1 className="title">
-              Punto de Venta
-            </h1>
-            <button
-              onClick={cancelarVenta}
-              className="cancel-button"
-            >
-              Cancelar
-            </button>
+  <div className={`main-container ${sidebarOpen ? 'sidebar-open' : ''}`} style={{ display: 'flex', gap: '1rem' }}>
+        {/* Left collapsible sidebar */}
+        <aside className={`left-sidebar ${sidebarOpen ? 'open' : 'closed'}`}>
+          <div className="sidebar-inner">
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <button className="sidebar-toggle" onClick={() => setSidebarOpen(false)}>×</button>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', paddingTop: 8 }}>
+              {['Ventas', 'Productos', 'Stock', 'Comerciantes', 'Pagos', 'Clientes'].map((m) => (
+                <button
+                  key={m}
+                  onClick={() => setModule(m)}
+                  className={`sidebar-btn ${module === m ? 'active' : ''}`}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        </aside>
 
-        {/* Contenido principal */}
-        <div className="main-content">
-          {/* Panel izquierdo: Búsqueda y Carrito */}
-          <div className="left-panel">
-            <SearchBar productos={productos} agregarProducto={agregarProducto} showNotification={showNotification} />
-            <h3 className="cart-title">Carrito</h3>
-            <Carrito carrito={carrito} onEditarCantidad={editarCantidadProducto} onEliminar={eliminarProducto} />
+        {/* Small open button when sidebar closed */}
+        {!sidebarOpen && (
+          <button className="sidebar-open-btn" onClick={() => setSidebarOpen(true)}>☰</button>
+        )}
+
+  <div className="app-main" style={{ flex: 1 }}>
+          {/* Header y botón cancelar */}
+          <div className="header">
+            <div className="header-content">
+              <h1 className="title">Punto de Venta</h1>
+              <button onClick={cancelarVenta} className="cancel-button">Cancelar</button>
+            </div>
           </div>
 
-          {/* Panel derecho: Total y acciones (componente) */}
-          <RightPanel 
-            calcularTotal={calcularTotal} 
-            metodoPago={metodoPago} 
-            seleccionarMetodoPago={handleMetodoPagoChange}
-            abrirModalCliente={handleAbrirModalCliente}
-            confirmarVenta={confirmarVenta} 
-            clienteSeleccionado={clienteSeleccionado} 
-          />
+          {/* Contenido principal */}
+          {module === 'Ventas' ? (
+            <div className="main-content">
+              <div className="left-panel">
+                <SearchBar productos={productos} agregarProducto={agregarProducto} showNotification={showNotification} />
+                <h3 className="cart-title">Carrito</h3>
+                <Carrito carrito={carrito} onEditarCantidad={editarCantidadProducto} onEliminar={eliminarProducto} />
+              </div>
+              <RightPanel
+                calcularTotal={calcularTotal}
+                metodoPago={metodoPago}
+                seleccionarMetodoPago={handleMetodoPagoChange}
+                abrirModalCliente={handleAbrirModalCliente}
+                confirmarVenta={confirmarVenta}
+                clienteSeleccionado={clienteSeleccionado}
+              />
+            </div>
+          ) : module === 'Productos' ? (
+            <ProductosModule productos={productos} setProductos={setProductos} showNotification={showNotification} />
+          ) : (
+            <div style={{ padding: 24, background: 'white', borderRadius: 8 }}>
+              <h2>{module}</h2>
+              <p>Pantalla de <strong>{module}</strong> en desarrollo.</p>
+            </div>
+          )}
         </div>
       </div>
 
       {/* Modal Clientes (componente) */}
       {showModal && (
-        <ModalCliente 
-          clientes={clientes} 
-          setClientes={setClientes} 
-          onClose={cerrarModalCliente} 
+        <ModalCliente
+          clientes={clientes}
+          setClientes={setClientes}
+          onClose={cerrarModalCliente}
           onSeleccionar={confirmarClienteFiado}
           onEliminar={eliminarCliente}
-          showNotification={showNotification} 
+          showNotification={showNotification}
         />
       )}
     </div>

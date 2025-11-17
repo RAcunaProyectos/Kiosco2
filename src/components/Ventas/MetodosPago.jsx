@@ -29,7 +29,7 @@ const MetodosPago = ({ metodoPago, clienteSeleccionado, onSeleccionarMetodo, onA
           Transferencia
         </button>
         <button
-          onClick={() => onSeleccionarMetodo('Fiado')}
+          onClick={() => onAbrirModalCliente ? onAbrirModalCliente() : onSeleccionarMetodo('Fiado')}
           className={`metodo-btn metodo-fiado ${metodoPago === 'Fiado' ? 'active' : ''}`}
         >
           <FileText size={28} />
